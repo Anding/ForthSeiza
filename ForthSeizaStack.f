@@ -2,8 +2,8 @@
 NEED ForthBase
 NEED buffers
 NEED ForthVT100
+NEED ForthSeiza
 
-LIBRARY: ForthSeizaBridge.dll
 Extern: int "C" SeizaStackStart( char * executable, int length, int timeout-seconds ) ;
 Extern: int "C" SeizaStackStop() ;
 Extern: int "C" SeizaStackOpen( char * reference, int reference-length, char * config, int config-length ) ;
