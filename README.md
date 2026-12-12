@@ -84,7 +84,7 @@ equipment. The DLL manages a separate **64-bit** `seiza-stacker.exe` child.
 Pixels, calibration masters and accumulators stay in that child; only paths,
 opaque handles and small JSON results cross the 32-bit boundary.
 
-Build from sibling ForthSeiza and Seiza checkouts:
+Build from sibling ForthSeiza and Seiza checkouts. The worker lockfile matches Seiza tag `v0.69.0` (`seiza-stacking` 0.77.0):
 
 ```powershell
 cargo build --locked --release --target i686-pc-windows-msvc

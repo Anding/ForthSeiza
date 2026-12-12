@@ -192,7 +192,7 @@ impl Worker {
                                 .into(),
                         );
                     }
-                    seiza_stacking::write_color_fits_f32(
+                    seiza_compose::write_color_fits_f32(
                         path,
                         &composition,
                         self.stack(reference)?.native.reference_headers(),

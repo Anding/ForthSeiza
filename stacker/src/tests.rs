@@ -280,9 +280,9 @@ fn foraxx_preview_preserves_native_display_samples_without_a_second_stretch() {
     let dir = tempfile::tempdir().unwrap();
     let image =
         LinearImage::new(2, 1, 3, vec![0.1, 0.2, 0.3, f32::NAN, f32::NAN, f32::NAN]).unwrap();
-    let composition = seiza_stacking::ColorComposition {
+    let composition = seiza_compose::ColorComposition {
         image,
-        transfer: seiza_stacking::ColorTransfer::DisplayReferred,
+        transfer: seiza_compose::ColorTransfer::DisplayReferred,
         region: seiza_stacking::ReferenceRegion {
             x: 0,
             y: 0,

@@ -1,7 +1,7 @@
 use crate::{Result, Worker};
-use seiza_stacking::{
-    ColorComposition, ColorCrop, ColorNormalization, ColorOptions, ForaxxOptions, LinearImage,
-    LrgbLuminance, NarrowbandMatrix, NarrowbandMix, NarrowbandPalette, combine_lrgb,
+use seiza_compose::{
+    ColorComposition, ColorCrop, ColorNormalization, ColorOptions, ColorTransfer, ForaxxOptions,
+    LinearImage, LrgbLuminance, NarrowbandMatrix, NarrowbandMix, NarrowbandPalette, combine_lrgb,
     combine_narrowband, combine_narrowband_matrix, combine_rgb, combine_super_lrgb,
     combine_super_rgb,
 };
@@ -146,7 +146,7 @@ pub fn compose(worker: &Worker, request: &Request) -> Result<(ColorComposition, 
     if mode != "RGB" && mode != "LRGB" && request.options.luminance_mode.is_some() {
         return Err("luminanceMode requires RGB or LRGB".into());
     }
-    if !palette.is_some_and(|p| p.transfer() == seiza_stacking::ColorTransfer::DisplayReferred)
+    if !palette.is_some_and(|p| p.transfer() == ColorTransfer::DisplayReferred)
         && (request.options.foraxx_target_median.is_some()
             || request.options.foraxx_shadows_clip.is_some())
     {
@@ -245,6 +245,7 @@ pub fn compose(worker: &Worker, request: &Request) -> Result<(ColorComposition, 
                             .options
                             .foraxx_shadows_clip
                             .unwrap_or(defaults.shadows_clip),
+                        ..defaults
                     },
                 ),
                 palette.name().into(),

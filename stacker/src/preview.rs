@@ -1,5 +1,6 @@
 use crate::Result;
-use seiza_stacking::{ColorComposition, ColorTransfer, LiveStacker, StackView};
+use seiza_compose::{ColorComposition, ColorTransfer};
+use seiza_stacking::{LiveStacker, StackView};
 use seiza_stretch::{
     ImageShape, SampleDomain, SampleNormalization, StretchConfig, StretchParams, StretchStack,
 };

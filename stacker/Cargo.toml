@@ -7,6 +7,7 @@ edition = "2024"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 seiza-stacking = { path = "../../seiza/seiza-stacking" }
+seiza-compose = { path = "../../seiza/seiza-compose", default-features = false }
 seiza-stretch = { path = "../../seiza/seiza-stretch" }
 seiza-image-io = { path = "../../seiza/seiza-image-io" }
 image = { version = "0.25", default-features = false, features = ["bmp"] }
